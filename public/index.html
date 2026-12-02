@@ -93,7 +93,7 @@ summary::after{content:"›";color:var(--mut);font-size:20px;transform:rotate(90
 #lb li .sc{text-align:right;white-space:nowrap}#lb li .sc b{font-size:20px;font-weight:800;color:var(--acc)}#lb li .sc small{color:var(--mut);font-size:12px;margin-left:2px}
 #lb li.me{margin:0 -14px;padding:12px 14px;background:var(--accT);border-top-color:transparent}#lb li.me+li{border-top-color:transparent}#lb li.me .rk{background:var(--acc);color:#000}
 .m1{--md:#f5c84c}.m2{--md:#d3d8df}.m3{--md:#dd935c}#rkc b.m1,#rkc b.m2,#rkc b.m3,#lb .you small em.m1,#lb .you small em.m2,#lb .you small em.m3,#lb li.m1 .sc b,#lb li.m2 .sc b,#lb li.m3 .sc b,ol.who li.m1 .sc b,ol.who li.m2 .sc b,ol.who li.m3 .sc b{color:var(--md)}
-#lb li.tap{cursor:pointer}#lb li.tap:active{opacity:.7}ol.who{list-style:none;margin:14px 0 0;padding:0 14px;background:var(--card2);border-radius:20px}ol.who li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}ol.who li:first-child{border-top:0}ol.who .rk{height:32px;border-radius:16px;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mut)}ol.who .nm b{display:block;font-size:16px}ol.who .nm small{color:var(--mut);font-size:13px}ol.who .sc{text-align:right;white-space:nowrap}ol.who .sc b{font-size:20px;font-weight:800;color:var(--acc)}ol.who .sc small{color:var(--mut);font-size:12px;margin-left:2px}ol.who li.on .nm b{color:var(--acc)}
+#dlc img.ld{opacity:.45;transition:opacity .15s}#lb li.tap{cursor:pointer}#lb li.tap:active{opacity:.7}ol.who{list-style:none;margin:14px 0 0;padding:0 14px;background:var(--card2);border-radius:20px}ol.who li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}ol.who li:first-child{border-top:0}ol.who .rk{height:32px;border-radius:16px;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mut)}ol.who .nm b{display:block;font-size:16px}ol.who .nm small{color:var(--mut);font-size:13px}ol.who .sc{text-align:right;white-space:nowrap}ol.who .sc b{font-size:20px;font-weight:800;color:var(--acc)}ol.who .sc small{color:var(--mut);font-size:12px;margin-left:2px}ol.who li.on .nm b{color:var(--acc)}
 #lb li.gap{display:block;text-align:center;color:var(--mut);padding:2px}#lb .ft{color:var(--mut);font-size:12px;text-align:center;margin:12px 0 0}
 /* sheets */
 #dlg{border:0;border-radius:20px;background:var(--card2);color:var(--fg);padding:20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -464,7 +464,7 @@ var LB=(function(){
  function mapData(){return{world:S.world,us:S.us,ca:S.ca};}
  function hasLocal(){return["world","us","ca"].some(function(t){return Object.keys(S[t]).length;});}
  function useData(d){S.world=d.world||{};S.us=d.us||{};S.ca=d.ca||{};save();if(cur!=="board")render();}
- function meIn(j){MR=j;if(ME&&j.name&&ME.name!==j.name){ME.name=j.name;setME(ME);}chip();}
+ function meIn(j){MR=j;warm();if(ME&&j.name&&ME.name!==j.name){ME.name=j.name;setME(ME);}chip();}
  function site(){return location.origin+"/";}
  function link(){return site()+"#me="+ME.id+"."+ME.link;}
  function local(t){var p=0,n=0;IT[t].forEach(function(i){var v=S[t][i.k]||0;p+=v;if(v)n++;});if(!IT[t].length)for(var k in S[t]){p+=S[t][k];n++;}return{pts:p,n:n};}
@@ -498,7 +498,7 @@ var LB=(function(){
    done();});}
 
  /* ---- sync: edits go up 2.5 s after the last change; on load the server copy wins unless this device has unsent edits ---- */
- function touch(){if(!ME)return;dirty(1);sv++;clearTimeout(sT);sT=setTimeout(push,2500);}
+ function touch(){warm();if(!ME)return;dirty(1);sv++;clearTimeout(sT);sT=setTimeout(push,2500);}
  function push(){if(!ME)return Promise.resolve();var v=sv;clearTimeout(sT);
   return call("PUT","/me",{data:mapData()},1).then(function(j){if(v===sv)dirty(0);meIn(j);draw();})
    .catch(function(e){if(e.status===401)return lost();sT=setTimeout(push,e.status===429?3000:30000);});}
@@ -582,8 +582,8 @@ var LB=(function(){
    P("This link plus your PIN is the only way back to your entry on another phone or browser. There's no account or email to recover it, so save it now.","mu");
    lbox();
    acts(c,B(D.next?"Done, I saved it":"Done","pr",function(){var f=D.next;if(f){D.next=null;f();}else{D.v="me";D.sub=null;D.ok="PIN set. Your link is saved under Your private link.";ddraw();}}));}
-  else if(v==="img"){H("Your travel passport");c.appendChild(seg(D.t,function(t){D.t=t;makeImg();},dis,"img"));
-   if(D.img){var im=el("img");im.src=D.img.url;im.alt="Travel Globe passport";c.appendChild(im);
+  else if(v==="img"){H("Your travel passport");c.appendChild(seg(D.t,function(t){D.t=t;makeImg();},dis&&!D.img,"img"));
+   if(D.img){var im=D.img.el||el("img");if(!D.img.el){im.src=D.img.url;im.alt="Travel Globe passport";}im.className=D.busy?"ld":"";c.appendChild(im);
     /* Share sends the image and the caption + link together. Phones (and Safari/Edge on desktop) get the system share sheet.
        Elsewhere it copies the image and the caption to the clipboard in one go, so they can be pasted into a message. */
     var f=new File([D.img.blob],"travel-globe-passport-"+D.t+".png",{type:"image/png"}),cap=D.img.text+" "+site(),
@@ -651,28 +651,33 @@ var LB=(function(){
  /* passports are cached per map and only redrawn when the map, name or rank changes;
     after the one being shown is ready, the other two are drawn in the background so switching is instant */
  var IC={};
- function rimg(t){var r=ME&&MR?MR.ranks[t]:local(t),sg=JSON.stringify([ME?ME.name:"",r,S[t]]),o=IC[t];
+ function sig(t,r){return JSON.stringify([ME?ME.name:"",r,S[t],t==="world"?[WF.length,HI]:0]);}
+ function rimg(t){var r=ME&&MR?MR.ranks[t]:local(t),sg=sig(t,r),o=IC[t];
   if(o&&o.sig===sg)return o.p;
   if(o&&o.img)URL.revokeObjectURL(o.img.url);
   var n={sig:sg};n.p=(t!=="ca"||window.am5geodata_canadaLow?Promise.resolve():new Promise(function(res){loadCA(res);}))
-   .then(function(){return card(t,ME?ME.name:"",r);}).then(function(img){n.img=img;return img;});
+   .then(function(){return card(t,ME?ME.name:"",r);})
+   .then(function(img){var e=new Image();e.alt="Travel Globe passport";e.src=img.url;img.el=e;/* decode now so it shows without a blink */
+    return(e.decode?e.decode().catch(function(){}):Promise.resolve()).then(function(){n.img=img;return img;});});
   n.p.catch(function(){if(IC[t]===n)delete IC[t];});IC[t]=n;return n.p;}
- function ready(t){var o=IC[t],r=ME&&MR?MR.ranks[t]:local(t);return o&&o.img&&o.sig===JSON.stringify([ME?ME.name:"",r,S[t]])?o.img:null;}
- function warm(t){var l=["world","us","ca"].filter(function(x){return x!==t;});(function nx(){var x=l.shift();if(x&&D.v==="img")rimg(x).then(nx,nx);})();}
+ function ready(t){var o=IC[t],r=ME&&MR?MR.ranks[t]:local(t);return o&&o.img&&o.sig===sig(t,r)?o.img:null;}
+ /* draw all three ahead of time: soon after load, and again a moment after the map or rank changes */
+ var wT=0;function warm(){clearTimeout(wT);wT=setTimeout(function(){if(!ok)return;if(!HI){warm();return;}
+  var l=["world","us","ca"];(function nx(){var x=l.shift();if(!x)return;(window.requestIdleCallback||setTimeout)(function(){(ready(x)?Promise.resolve():rimg(x)).then(nx,nx);});})();},1500);}
  /* tap anyone on a board to see their scores on all three boards (scores only; maps stay private) */
  function unit(t,n){return t==="world"?(n===1?"country":"countries"):(n===1?"place":"places");}
  function who(li,tag,name){li.className+=" tap";li.tabIndex=0;li.setAttribute("role","button");
   var open=function(){dlg("who",{tag:tag,name:name,bt:bt});var v=D;call("GET","/player?tag="+tag).then(function(j){if(D!==v)return;D.p=j;D.name=j.name;ddraw();},function(e){if(D!==v)return;D.err=e.message;ddraw();});};
   li.onclick=open;li.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}};}
  function makeImg(){var v=D,t=D.t;D.err="";
-  var need=ME&&CFG&&!D.synced,hit=!need&&ready(t);
+  var need=ME&&CFG&&!D.synced&&(dirty()||!MR),hit=!need&&ready(t);
   if(hit){D.img=hit;D.busy=0;ddraw();return;}
-  D.img=null;D.busy=1;ddraw();
+  D.busy=1;ddraw();
   var ch=need?put({data:mapData()}).then(function(j){dirty(0);meIn(j);v.synced=1;}):Promise.resolve();
   ch.then(function(){return rimg(t);})
    .then(function(img){if(D!==v||D.t!==t)return;D.img=img;})
    .catch(function(e){if(D!==v)return;if(e&&e.status===401&&ME){dclose();lost();return;}D.err=e&&e.message||"Something went wrong.";})
-   .then(function(){if(D===v){D.busy=0;ddraw();if(D.t===t&&D.img)warm(t);}});}
+   .then(function(){if(D===v&&D.t===t){D.busy=0;ddraw();}});}
 
  /* ---- Board tab ---- */
  function draw(){if(cur!=="board")return;var c=$("lbc");c.innerHTML="";
@@ -694,6 +699,7 @@ var LB=(function(){
   if(ME&&!mine&&my&&my.rank){ol.appendChild(el("li","gap","⋯"));var y2=li(my.rank,ME.name,my.pts,my.n,1);who(y2,ME.tag,ME.name);ol.appendChild(y2);}
   c.appendChild(ol);c.appendChild(el("p","ft",tot+(tot===1?" traveler":" travelers")+" · ranked by points, then "+(bt==="world"?"countries":"places")+" visited"));}
  function show(){draw();loadBoard();}
+ warm();
  /* each board has its own address: /leaderboard/globe, /leaderboard/usa, /leaderboard/canada */
  function bpath(){return"/leaderboard/"+SLUG[bt];}
  window.addEventListener("popstate",function(){var b=boardOf(location.pathname);if(b&&b!==bt){bt=b;draw();}});
