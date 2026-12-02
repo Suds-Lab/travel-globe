@@ -49,7 +49,7 @@ summary::after{content:"›";color:var(--mut);font-size:20px;transform:rotate(90
 #ql button.on,#ql button:hover{background:rgba(255,255,255,.1)}
 /* maps */
 #mw{position:relative;background:var(--card);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
-#g,#f{width:100%;display:block;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,#121418,#050607 70%)}
+#g,#f{width:100%;display:block;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,#121418,#050607 70%)}#g{background:radial-gradient(circle at 50% 45%,rgba(90,140,210,.10),rgba(0,0,0,0) 68%)}
 #g{max-height:72vh;aspect-ratio:1;position:relative}#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:600px 600px}
 #tw{position:fixed;inset:0;z-index:-1;pointer-events:none}#tw i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.6);opacity:.2;animation:tw 5s ease-in-out infinite alternate;will-change:opacity}
 @keyframes tw{from{opacity:.1}to{opacity:.95}}@media (prefers-reduced-motion:reduce){#tw i{animation:none;opacity:.6}}#f{aspect-ratio:4/3;background:var(--ocean)}
@@ -133,6 +133,8 @@ summary::after{content:"›";color:var(--mut);font-size:20px;transform:rotate(90
 
 .tabs button.on,.ui .seg button.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.35)}
 #mw{border:1px solid var(--edge);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+/* the globe sits in a glass pane: the starry page shows through, softly blurred */
+#mw{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%,rgba(255,255,255,.04));-webkit-backdrop-filter:blur(5px) saturate(160%);backdrop-filter:blur(5px) saturate(160%);border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 8px 30px rgba(0,0,0,.4)}
 .zb button,.ib{background:rgba(255,255,255,.1);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .lv button,.ui button:not(.pr):not(.lk),.ui input{background-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .ui .seg button:not(.on){background:none;box-shadow:none}
