@@ -88,11 +88,12 @@ summary::after{content:"›";color:var(--mut);font-size:20px;transform:rotate(90
 #lb .you .tx{flex:1;min-width:0}#lb .you b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lb .you small{color:var(--mut);font-size:13px}#lb .you small em{font-style:normal;color:var(--acc);font-weight:700}
 #lb ol{list-style:none;margin:0;padding:4px 14px;background:var(--card);border-radius:var(--r);overflow:hidden}
 #lb li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}#lb li:first-child{border-top:0}
-#lb li .rk{width:32px;height:32px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mut)}#lb li .rk.t3{background:var(--accT);color:var(--acc)}
+#lb li .rk{width:32px;height:32px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mut)}#lb li .rk.m1,ol.who .rk.m1,#lb li.me .rk.m1{background:linear-gradient(160deg,#ffe58a,#d4a017);color:#3a2a00}#lb li .rk.m2,ol.who .rk.m2,#lb li.me .rk.m2{background:linear-gradient(160deg,#f1f3f6,#a7adb7);color:#22262c}#lb li .rk.m3,ol.who .rk.m3,#lb li.me .rk.m3{background:linear-gradient(160deg,#f0b27a,#a8643a);color:#2e1808}
 #lb li .nm{min-width:0}#lb li .nm b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lb li .nm small{color:var(--mut);font-size:13px}
 #lb li .sc{text-align:right;white-space:nowrap}#lb li .sc b{font-size:20px;font-weight:800;color:var(--acc)}#lb li .sc small{color:var(--mut);font-size:12px;margin-left:2px}
 #lb li.me{margin:0 -14px;padding:12px 14px;background:var(--accT);border-top-color:transparent}#lb li.me+li{border-top-color:transparent}#lb li.me .rk{background:var(--acc);color:#000}
-#lb li.tap{cursor:pointer}#lb li.tap:active{opacity:.7}ol.who{list-style:none;margin:14px 0 0;padding:0 14px;background:var(--card2);border-radius:20px}ol.who li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}ol.who li:first-child{border-top:0}ol.who .rk{height:32px;border-radius:16px;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mut)}ol.who .rk.t3{background:var(--accT);color:var(--acc)}ol.who .nm b{display:block;font-size:16px}ol.who .nm small{color:var(--mut);font-size:13px}ol.who .sc{text-align:right;white-space:nowrap}ol.who .sc b{font-size:20px;font-weight:800;color:var(--acc)}ol.who .sc small{color:var(--mut);font-size:12px;margin-left:2px}ol.who li.on .nm b{color:var(--acc)}
+.m1{--md:#f5c84c}.m2{--md:#d3d8df}.m3{--md:#dd935c}#rkc b.m1,#rkc b.m2,#rkc b.m3,#lb .you small em.m1,#lb .you small em.m2,#lb .you small em.m3,#lb li.m1 .sc b,#lb li.m2 .sc b,#lb li.m3 .sc b,ol.who li.m1 .sc b,ol.who li.m2 .sc b,ol.who li.m3 .sc b{color:var(--md)}
+#lb li.tap{cursor:pointer}#lb li.tap:active{opacity:.7}ol.who{list-style:none;margin:14px 0 0;padding:0 14px;background:var(--card2);border-radius:20px}ol.who li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}ol.who li:first-child{border-top:0}ol.who .rk{height:32px;border-radius:16px;background:var(--fill);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mut)}ol.who .nm b{display:block;font-size:16px}ol.who .nm small{color:var(--mut);font-size:13px}ol.who .sc{text-align:right;white-space:nowrap}ol.who .sc b{font-size:20px;font-weight:800;color:var(--acc)}ol.who .sc small{color:var(--mut);font-size:12px;margin-left:2px}ol.who li.on .nm b{color:var(--acc)}
 #lb li.gap{display:block;text-align:center;color:var(--mut);padding:2px}#lb .ft{color:var(--mut);font-size:12px;text-align:center;margin:12px 0 0}
 /* sheets */
 #dlg{border:0;border-radius:20px;background:var(--card2);color:var(--fg);padding:20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -603,8 +604,8 @@ var LB=(function(){
    else if(!D.err)c.appendChild(el("div","ph","Creating your passport…"));}
   else if(v==="who"){H(D.name+(ME&&D.tag===ME.tag?" (you)":""));
    if(!D.p){if(!D.err)P("Loading scores…","mu");}
-   else{var wl=el("ol","who");["world","us","ca"].forEach(function(t){var x=D.p.ranks[t],li=el("li",t===D.bt?"on":""),m=el("span","nm");
-     li.appendChild(el("span","rk"+(x.rank&&x.rank<=3?" t3":""),x.rank?"#"+x.rank:"–"));m.appendChild(el("b","",TN[t]));
+   else{var wl=el("ol","who");["world","us","ca"].forEach(function(t){var x=D.p.ranks[t],li=el("li",(t===D.bt?"on":"")+(x.rank&&x.rank<=3?" m"+x.rank:"")),m=el("span","nm");
+     li.appendChild(el("span","rk"+(x.rank&&x.rank<=3?" m"+x.rank:""),x.rank?"#"+x.rank:"–"));m.appendChild(el("b","",TN[t]));
      m.appendChild(el("small","",x.pts>0?x.n+" "+unit(t,x.n)+" · "+x.total+(x.total===1?" traveler":" travelers")+" on this board":"Not on this board yet"));li.appendChild(m);
      var sc=el("span","sc");sc.appendChild(el("b","",x.pts));sc.appendChild(el("small",""," pts"));li.appendChild(sc);wl.appendChild(li);});c.appendChild(wl);}}
   else if(v==="me"){H("Your entry");
@@ -678,7 +679,7 @@ var LB=(function(){
   if(CFG===null){c.appendChild(el("p","mu","Loading…"));return;}
   if(CFG===false){c.appendChild(el("p","mu","The leaderboard isn't available here. It needs the Travel Globe server."));return;}
   var y=el("div","you"),tx=el("div","tx");y.appendChild(el("div","av",ME?ME.name.split(/\s+/).map(function(w){return(w.match(/\p{L}|\d/u)||[""])[0];}).join("").slice(0,2).toUpperCase():"?"));y.appendChild(tx);
-  if(ME){var r=MR&&MR.ranks[bt];tx.appendChild(el("b","",ME.name));var sm=el("small");if(r&&r.rank){sm.appendChild(el("em","","#"+r.rank));sm.appendChild(document.createTextNode(" of "+r.total+" on "+TN[bt]));}else sm.textContent="Color places on the "+TN[bt]+" map to get ranked";tx.appendChild(sm);
+  if(ME){var r=MR&&MR.ranks[bt];tx.appendChild(el("b","",ME.name));var sm=el("small");if(r&&r.rank){sm.appendChild(el("em",r.rank<=3?"m"+r.rank:"","#"+r.rank));sm.appendChild(document.createTextNode(" of "+r.total+" on "+TN[bt]));}else sm.textContent="Color places on the "+TN[bt]+" map to get ranked";tx.appendChild(sm);
    y.appendChild(B("Share","pr",function(){share(bt);}));var g=ico(B("","ic",function(){dlg("me");}),"gear");g.title="Your entry";g.setAttribute("aria-label","Your entry");y.appendChild(g);}
   else{tx.appendChild(el("b","","See where you rank"));tx.appendChild(el("small","","No account or email needed."));y.appendChild(B("Join","pr",function(){dlg("name",{});}));}
   c.appendChild(y);c.appendChild(seg(bt,function(t){bt=t;try{history.pushState({t:"board"},"",bpath());}catch(e){}draw();},0,"lb"));
@@ -688,7 +689,7 @@ var LB=(function(){
   if(my){rows=rows.filter(function(r){return r.tag!==ME.tag;});tot=my.total;
    if(my.pts>0){var me={name:ME.name,tag:ME.tag,p:my.pts,n:my.n},at=0;while(at<rows.length&&(rows[at].p>me.p||rows[at].p===me.p&&rows[at].n>=me.n))at++;if(at<rows.length||rows.length<100)rows.splice(at,0,me);}}
   if(!rows.length){c.appendChild(el("p","mu ctr","Nobody is on the "+TN[bt]+" board yet."));return;}
-  var ol=el("ol"),rank=0,prev=null,mine=0,li=function(k,nm,p,n,me){var x=el("li",me?"me":""),m=el("span","nm"),sc=el("span","sc");x.appendChild(el("span","rk"+(k<=3?" t3":""),k));m.appendChild(el("b","",nm+(me?" (you)":"")));m.appendChild(el("small","",n+" "+unit(bt,n)));x.appendChild(m);sc.appendChild(el("b","",p));sc.appendChild(el("small",""," pts"));x.appendChild(sc);return x;};
+  var ol=el("ol"),rank=0,prev=null,mine=0,li=function(k,nm,p,n,me){var x=el("li",(me?"me":"")+(k<=3?" m"+k:"")),m=el("span","nm"),sc=el("span","sc");x.appendChild(el("span","rk"+(k<=3?" m"+k:""),k));m.appendChild(el("b","",nm+(me?" (you)":"")));m.appendChild(el("small","",n+" "+unit(bt,n)));x.appendChild(m);sc.appendChild(el("b","",p));sc.appendChild(el("small",""," pts"));x.appendChild(sc);return x;};
   rows.forEach(function(r,i){if(r.p!==prev){rank=i+1;prev=r.p;}var m=!!ME&&r.tag===ME.tag;if(m)mine=1;var x=li(rank,r.name,r.p,r.n,m);if(r.tag)who(x,r.tag,r.name);ol.appendChild(x);});
   if(ME&&!mine&&my&&my.rank){ol.appendChild(el("li","gap","⋯"));var y2=li(my.rank,ME.name,my.pts,my.n,1);who(y2,ME.tag,ME.name);ol.appendChild(y2);}
   c.appendChild(ol);c.appendChild(el("p","ft",tot+(tot===1?" traveler":" travelers")+" · ranked by points, then "+(bt==="world"?"countries":"places")+" visited"));}
@@ -699,7 +700,7 @@ var LB=(function(){
  /* rank badge next to the score on map tabs */
  function chip(){var e=$("rkc");if(TN[cur])bt=cur;var r=ME&&MR&&MR.ranks&&MR.ranks[cur],b=e.querySelector("b");b.className="";
   if(!CFG){e.style.display="none";return;}e.style.display="";
-  if(!ME){b.textContent="Join";b.className="j";e.title="Join the leaderboard";}else if(r&&r.rank){b.textContent="#"+r.rank;b.appendChild(el("i","","/"+r.total));e.title="Your rank on the "+TN[cur]+" leaderboard";}else{b.textContent="–";e.title="Color places to get ranked";}}
+  if(!ME){b.textContent="Join";b.className="j";e.title="Join the leaderboard";}else if(r&&r.rank){b.textContent="#"+r.rank;if(r.rank<=3)b.className="m"+r.rank;b.appendChild(el("i","","/"+r.total));e.title="Your rank on the "+TN[cur]+" leaderboard";}else{b.textContent="–";e.title="Color places to get ranked";}}
 
  /* ---- passport image (1080×1920, story size): hatched map, flag row, travel stats and a machine-readable strip ending in the site address ---- */
  var CONT=(function(){var m={};"AF:DZ,AO,BJ,BW,BF,BI,CV,CM,CF,TD,KM,CG,CD,CI,DJ,EG,GQ,ER,SZ,ET,GA,GM,GH,GN,GW,KE,LS,LR,LY,MG,MW,ML,MR,MU,MA,MZ,NA,NE,NG,RW,ST,SN,SC,SL,SO,ZA,SS,SD,TZ,TG,TN,UG,ZM,ZW;AS:AF,AM,AZ,BH,BD,BT,BN,KH,CN,GE,IN,ID,IR,IQ,IL,JP,JO,KZ,KW,KG,LA,LB,MY,MV,MN,MM,NP,KP,OM,PK,PH,QA,SA,SG,KR,LK,SY,TW,TJ,TH,TL,TR,TM,AE,UZ,VN,YE,HK,MO;EU:AL,AD,AT,BY,BE,BA,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IS,IE,IT,XK,LV,LI,LT,LU,MT,MD,MC,ME,NL,MK,NO,PL,PT,RO,RU,SM,RS,SK,SI,ES,SE,CH,UA,GB,GB-ENG,GB-SCT,GB-WLS,GB-NIR,VA;NA:AG,BS,BB,BZ,CA,CR,CU,DM,DO,SV,GD,GT,HT,HN,JM,MX,NI,PA,KN,LC,VC,TT,US,GL;SA:AR,BO,BR,CL,CO,EC,GY,PY,PE,SR,UY,VE;OC:AU,FJ,KI,MH,FM,NR,NZ,PW,PG,WS,SB,TO,TV,VU;AN:AQ".split(";").forEach(function(g){var p=g.split(":");p[1].split(",").forEach(function(c){m[c]=p[0];});});return m;})();
