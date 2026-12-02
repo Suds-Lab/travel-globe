@@ -80,6 +80,14 @@ r = await api("GET", "/api/board");
 ok(r.s === 200 && r.j.world.total === 2 && r.j.world.rows[0].p === 6 && r.j.us.total === 0 && r.j.ca.total === 0, "board", r.j);
 ok(!JSON.stringify(r.j).includes(A.id) && !("data" in r.j.world.rows[0]), "board hides ids and maps", r.j.world.rows[0]);
 ok(r.j.world.rows[0].tag === A.tag, "board tag matches owner", r.j.world.rows[0]);
+// player: public scores by tag, never the map or id
+r = await api("GET", "/api/player?tag=" + A.tag);
+ok(r.s === 200 && r.j.name && r.j.ranks.world.pts > 0 && r.j.ranks.world.rank >= 1 && r.j.ranks.us.rank === null, "player scores by tag", r.j);
+ok(!("data" in r.j) && !JSON.stringify(r.j).includes(A.id), "player hides id and map", r.j);
+r = await api("GET", "/api/player?tag=nothex");
+ok(r.s === 400, "player rejects a bad tag", r);
+r = await api("GET", "/api/player?tag=000000000000");
+ok(r.s === 404, "player not found", r);
 // leave
 r = await api("DELETE", "/api/me", null, devA2); ok(r.s === 200, "leave", r);
 r = await api("GET", "/api/me", null, devA2); ok(r.s === 401, "gone after leave", r);

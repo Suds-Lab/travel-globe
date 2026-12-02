@@ -12,7 +12,7 @@ const TABS = { world: "w", us: "us", ca: "ca" };
 const CAP = { world: 340, us: 60, ca: 13 }; // max places per tab (a bit above the real counts)
 // Globe places that are not countries (territories etc.): they earn points but don't count toward "countries".
 // England/Scotland/Wales/N. Ireland count as one country (GB). Keep in sync with public/index.html.
-const TERRITORIES = new Set("BV,GI,GO,JU,UM-DQ,UM-FQ,UM-HQ,UM-JQ,UM-MQ,UM-WQ,BQ,WF,VI,VG,TK,TC,SX,PM,SH,GS,EH,RE,PF,PR,PN,SJ,NU,NF,NC,YT,MQ,MS,MP,MF,MO,JE,IO,IM,HM,HK,GU,GF,GL,GP,GG,FO,FK,KY,CX,CW,CK,CC,BM,BL,TF,AQ,AS,AX,AI,AW,ES-CE,ES-ML".split(","));
+const TERRITORIES = new Set("BV,GI,GO,JU,UM-DQ,UM-FQ,UM-HQ,UM-JQ,UM-MQ,UM-WQ,UM-BQ,UM-KQ,UM-LQ,XS,BQ,WF,VI,VG,TK,TC,SX,PM,SH,GS,EH,RE,PF,PR,PN,SJ,NU,NF,NC,YT,MQ,MS,MP,MF,MO,JE,IO,IM,HM,HK,GU,GF,GL,GP,GG,FO,FK,KY,CX,CW,CK,CC,BM,BL,TF,AQ,AS,AX,AI,AW,ES-CE,ES-ML".split(","));
 const countryOf = (k) => (TERRITORIES.has(k) ? null : /^GB-/.test(k) ? "GB" : /^PS(-|$)/.test(k) ? "IL" : k);
 const KEY = /^[A-Za-z0-9][A-Za-z0-9 .'-]{0,39}$/;
 const MAX_BODY = 32 * 1024;
@@ -59,6 +59,7 @@ async function route(req, env, ctx, url) {
   const p = url.pathname, m = req.method;
   if (p === "/api/config" && m === "GET") return config(env);
   if (p === "/api/board" && m === "GET") return board(req, env, ctx, url);
+  if (p === "/api/player" && m === "GET") return player(env, url);
   if (p === "/api/suggest" && m === "GET") return json({ name: randomName() });
   if (p === "/api/join" && m === "POST") return join(req, env);
   if (p === "/api/claim" && m === "POST") return claim(req, env);
@@ -181,18 +182,31 @@ async function relink(req, env) {
 
 // ---------- helpers ----------
 
-async function meView(env, e) {
+async function ranksOf(env, e) {
   const r = await env.DB.prepare(
     "SELECT (SELECT COUNT(*) FROM entries WHERE w_pts > ?1) AS wa, (SELECT COUNT(*) FROM entries WHERE w_pts > 0) AS wt," +
     " (SELECT COUNT(*) FROM entries WHERE us_pts > ?2) AS ua, (SELECT COUNT(*) FROM entries WHERE us_pts > 0) AS ut," +
     " (SELECT COUNT(*) FROM entries WHERE ca_pts > ?3) AS ca, (SELECT COUNT(*) FROM entries WHERE ca_pts > 0) AS ct"
   ).bind(e.w_pts, e.us_pts, e.ca_pts).first();
   const rk = (p, n, above, total) => ({ pts: p, n, rank: p > 0 ? above + 1 : null, total });
+  return { world: rk(e.w_pts, e.w_n, r.wa, r.wt), us: rk(e.us_pts, e.us_n, r.ua, r.ut), ca: rk(e.ca_pts, e.ca_n, r.ca, r.ct) };
+}
+
+async function meView(env, e) {
   return {
     id: e.id, tag: e.tag, name: e.name, hasPin: !!e.pin_hash, updated: e.updated,
     data: JSON.parse(e.data),
-    ranks: { world: rk(e.w_pts, e.w_n, r.wa, r.wt), us: rk(e.us_pts, e.us_n, r.ua, r.ut), ca: rk(e.ca_pts, e.ca_n, r.ca, r.ct) },
+    ranks: await ranksOf(env, e),
   };
+}
+
+// Someone's public scores on all three boards, by the tag shown on the board. Never their map.
+async function player(env, url) {
+  const tag = url.searchParams.get("tag") || "";
+  if (!/^[0-9a-f]{12}$/.test(tag)) throw new HttpError(400, "Bad player.");
+  const e = await env.DB.prepare("SELECT name, tag, w_pts, w_n, us_pts, us_n, ca_pts, ca_n FROM entries WHERE tag = ?").bind(tag).first();
+  if (!e) throw new HttpError(404, "This traveler isn't on the leaderboard anymore.");
+  return json({ name: e.name, tag: e.tag, ranks: await ranksOf(env, e) }, 200, { "cache-control": "public, max-age=30" });
 }
 
 function getEntry(env, id) {
