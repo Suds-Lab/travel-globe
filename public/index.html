@@ -50,7 +50,9 @@ summary::after{content:"›";color:var(--mut);font-size:20px;transform:rotate(90
 /* maps */
 #mw{position:relative;background:var(--card);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
 #g,#f{width:100%;display:block;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 45%,#121418,#050607 70%)}
-#g{max-height:72vh;aspect-ratio:1}#f{aspect-ratio:4/3;background:var(--ocean)}
+#g{max-height:72vh;aspect-ratio:1;position:relative}#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:600px 600px}
+#tw{position:fixed;inset:0;z-index:-1;pointer-events:none}#tw i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 5px 1px rgba(255,255,255,.6);opacity:.2;animation:tw 5s ease-in-out infinite alternate;will-change:opacity}
+@keyframes tw{from{opacity:.1}to{opacity:.95}}@media (prefers-reduced-motion:reduce){#tw i{animation:none;opacity:.6}}#f{aspect-ratio:4/3;background:var(--ocean)}
 .zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
 .zb button{width:38px;height:38px;border:0;background:rgba(44,44,48,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:50%;font-size:20px;cursor:pointer}
 .c{stroke:#3d4858;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}.c.sel{stroke:#fff;stroke-width:2}
@@ -205,7 +207,7 @@ body{padding-top:calc(var(--toph,calc(env(safe-area-inset-top,0px) + 64px)) + 10
  #toast{bottom:calc(var(--tabh,56px) + env(safe-area-inset-bottom,0px) + 24px)}
  .h{display:none}
 }
-</style></head><body>
+</style></head><body><div id="stars" aria-hidden="true"></div><div id="tw" aria-hidden="true"></div>
 <header class="top"><h1>Travel Globe</h1><button id="shb" class="ib" aria-label="Share your travel passport" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></button></header>
 <div class="tabs" id="tabs"></div>
 <section id="lb" class="ui" style="display:none"><div id="lbc"></div></section>
@@ -260,6 +262,14 @@ if(ok){
  ms=d3.select("#ms").selectAll("path").data(MKs).enter().append("path").attr("data-k",function(d){return d.k;});
 }
 function hz(k){var x=k.charCodeAt(0)+k.charCodeAt(2),h=[];for(var i=0;i<12;i++){x=(x*37+11)%97;h.push(.75+x/97*.5);}return h;}
+/* starfield behind the whole page: drawn once into a repeating 600px tile; a few separate stars twinkle.
+   It stays still. Pure decoration. */
+var SKY=0;
+function sky(){var L=$("stars");if(!L)return;
+ if(!SKY){SKY=1;var d=Math.min(2,window.devicePixelRatio||1),T=600,cv=document.createElement("canvas");cv.width=cv.height=T*d;var x=cv.getContext("2d"),q=7,rnd=function(){q=(q*16807)%2147483647;return q/2147483647;};
+  x.scale(d,d);for(var i=0;i<170;i++){var px=rnd()*T,py=rnd()*T,u=rnd(),sz=u<.75?.45+rnd()*.35:u<.96?.8+rnd()*.4:1.2+rnd()*.4;x.globalAlpha=.25+rnd()*.6;x.fillStyle=rnd()<.15?"#cfe0ff":"#fff";x.beginPath();x.arc(px,py,sz,0,7);x.fill();}
+  L.style.backgroundImage="url("+cv.toDataURL()+")";
+  var tw=$("tw"),h="";for(var j=0;j<10;j++)h+='<i style="left:'+(rnd()*100).toFixed(1)+'%;top:'+(rnd()*100).toFixed(1)+'%;animation-delay:-'+(rnd()*5).toFixed(2)+'s;animation-duration:'+(3+rnd()*4).toFixed(1)+'s"></i>';tw.innerHTML=h;}}
 function draw(){
  proj.rotate([r[0],r[1]]).scale(R*K);
  sea.attr("r",R*K);var m=DRAG&&csM?1:(HI?2:0);[["#cs",0],["#cm",1],["#ch",2]].forEach(function(v){d3.select(v[0]).style("display",v[1]===m?"":"none");});(m===2?csH:m===1?csM:cs).attr("d",function(f){if(m===1&&f.cc&&d3.geo.distance(f.cc,[-r[0],-r[1]])-f.cr>1.65)return null;return path(f);});
@@ -441,6 +451,7 @@ function buildHigh(H){var hi=prep(H),mid=hi.map(simp);csM=mkSel("#cm",mid);csH=m
 function topo(u,cb){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(t){
  cb({features:topojson.feature(t,t.objects.world).features.map(function(f){return{type:"Feature",properties:{id:f.id,name:f.properties.name},geometry:f.geometry};})});}).catch(function(e){console.warn("map",u,e);});}
 function startAm(){topo("/geo/world-lo.json",function(L){buildAm(L);topo("/geo/world-hi.json",buildHigh);});}
+sky();
 render();
 if(ok)startAm();
 /* warm up the other tabs in the background so switching is instant */
