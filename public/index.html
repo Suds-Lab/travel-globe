@@ -683,7 +683,7 @@ var LB=(function(){
   var ol=el("ol"),rank=0,prev=null,mine=0,li=function(k,nm,p,n,me){var x=el("li",me?"me":""),m=el("span","nm"),sc=el("span","sc");x.appendChild(el("span","rk"+(k<=3?" t3":""),k));m.appendChild(el("b","",nm+(me?" (you)":"")));m.appendChild(el("small","",n+(bt==="world"?(n===1?" country":" countries"):(n===1?" place":" places"))));x.appendChild(m);sc.appendChild(el("b","",p));sc.appendChild(el("small",""," pts"));x.appendChild(sc);return x;};
   rows.forEach(function(r,i){if(r.p!==prev){rank=i+1;prev=r.p;}var m=!!ME&&r.tag===ME.tag;if(m)mine=1;ol.appendChild(li(rank,r.name,r.p,r.n,m));});
   if(ME&&!mine&&my&&my.rank){ol.appendChild(el("li","gap","⋯"));ol.appendChild(li(my.rank,ME.name,my.pts,my.n,1));}
-  c.appendChild(ol);c.appendChild(el("p","ft",tot+(tot===1?" traveler":" travelers")+" · points · places visited"));}
+  c.appendChild(ol);c.appendChild(el("p","ft",tot+(tot===1?" traveler":" travelers")+" · ranked by points, then "+(bt==="world"?"countries":"places")+" visited"));}
  function show(){draw();loadBoard();}
  /* each board has its own address: /leaderboard/globe, /leaderboard/usa, /leaderboard/canada */
  function bpath(){return"/leaderboard/"+SLUG[bt];}
